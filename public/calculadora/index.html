@@ -36,6 +36,9 @@ body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);c
 .grid .row:nth-last-child(-n+2){border-bottom:0}
 .grid .v{color:var(--green-ink)}
 .v.bad{color:var(--red)}.v.mid{color:var(--amber)}.v.good{color:var(--green-ink)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;background:var(--panel);border:1px solid var(--line);color:var(--muted);font:inherit;font-weight:700;font-size:.9rem;padding:10px;border-radius:10px;cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--green-ink);box-shadow:inset 0 -2px 0 var(--green-ink)}
 .actions{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap}
 .btn{background:transparent;border:1px solid var(--input-line);color:var(--muted);font:inherit;font-size:.85rem;padding:8px 14px;border-radius:8px;cursor:pointer;text-decoration:none}
 .btn:hover{color:var(--ink);border-color:var(--muted)}
@@ -51,8 +54,9 @@ body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);c
 </head>
 <body>
 <div class="wrap">
+  <div class="tabs" role="tablist"><button type="button" role="tab" data-funil="vendas">Funil de Vendas</button><button type="button" role="tab" data-funil="leads">Funil de Leads</button></div>
   <div class="card">
-    <div class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/><path d="M15 8h5v5"/></svg><span>Funil de <b>Vendas</b></span></div>
+    <div class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/><path d="M15 8h5v5"/></svg><span>Funil de <b data-t="titulo">Vendas</b></span></div>
     <div class="row"><label for="investimento">Investimento em tráfego <i class="tip" tabindex="0" data-tip="Quanto você gastou em anúncios no período (Google Ads, Meta Ads etc.).">?</i></label><input id="investimento" data-money inputmode="decimal" value="R$ 100,00"></div>
     <div class="row"><label for="ticket">Ticket médio <i class="tip" tabindex="0" data-tip="Valor médio de cada venda.">?</i></label><input id="ticket" data-money inputmode="decimal" value="R$ 10,00"></div>
     <div class="row"><label for="impressoes">Impressões <i class="tip" tabindex="0" data-tip="Quantas vezes seus anúncios foram exibidos.">?</i></label><input id="impressoes" inputmode="numeric" value="100"></div>
@@ -61,19 +65,19 @@ body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);c
     <div class="row"><label for="cliques">Cliques <i class="tip" tabindex="0" data-tip="Quantas pessoas clicaram nos anúncios.">?</i></label><input id="cliques" inputmode="numeric" value="10"></div>
     <div class="row"><span class="l">Taxa de cliques <i class="tip" tabindex="0" data-tip="CTR = cliques ÷ impressões.">?</i></span><span class="v" id="ctr"></span></div>
 
-    <div class="sec">Carrinho</div>
-    <div class="row"><label for="carrinho">Carrinho <i class="tip" tabindex="0" data-tip="Quantas pessoas adicionaram ao carrinho (ou iniciaram o checkout / chamaram no WhatsApp).">?</i></label><input id="carrinho" inputmode="numeric" value="5"></div>
-    <div class="row"><span class="l">Taxa de conversão do carrinho <i class="tip" tabindex="0" data-tip="Carrinhos ÷ cliques.">?</i></span><span class="v" id="txCarrinho"></span></div>
+    <div class="sec" data-t="etapa">Carrinho</div>
+    <div class="row"><label for="carrinho"><span data-t="etapa">Carrinho</span> <i class="tip" tabindex="0" data-t-tip="dicaEtapa" data-tip="Quantas pessoas adicionaram ao carrinho (ou iniciaram o checkout).">?</i></label><input id="carrinho" inputmode="numeric" value="5"></div>
+    <div class="row"><span class="l"><span data-t="taxaEtapa">Taxa de conversão do carrinho</span> <i class="tip" tabindex="0" data-t-tip="dicaTaxaEtapa" data-tip="Carrinhos ÷ cliques.">?</i></span><span class="v" id="txCarrinho"></span></div>
 
     <div class="sec">Vendas</div>
     <div class="row"><label for="vendas">Vendas <i class="tip" tabindex="0" data-tip="Quantas vendas foram fechadas.">?</i></label><input id="vendas" inputmode="numeric" value="1"></div>
-    <div class="row"><span class="l">Taxa de conversão em vendas <i class="tip" tabindex="0" data-tip="Vendas ÷ carrinhos.">?</i></span><span class="v" id="txVendas"></span></div>
+    <div class="row"><span class="l">Taxa de conversão em vendas <i class="tip" tabindex="0" data-t-tip="dicaTaxaVendas" data-tip="Vendas ÷ carrinhos.">?</i></span><span class="v" id="txVendas"></span></div>
 
     <div class="sec fin">Métricas financeiras</div>
     <div class="grid">
       <div class="row"><span class="l">CPM <i class="tip" tabindex="0" data-tip="Custo por mil impressões = investimento ÷ impressões × 1.000.">?</i></span><span class="v" id="cpm"></span></div>
       <div class="row"><span class="l">CPC <i class="tip" tabindex="0" data-tip="Custo por clique = investimento ÷ cliques.">?</i></span><span class="v" id="cpc"></span></div>
-      <div class="row"><span class="l">CPA carrinho <i class="tip" tabindex="0" data-tip="Custo por carrinho = investimento ÷ carrinhos.">?</i></span><span class="v" id="cpaCarrinho"></span></div>
+      <div class="row"><span class="l"><span data-t="cpa">CPA carrinho</span> <i class="tip" tabindex="0" data-t-tip="dicaCpa" data-tip="Custo por carrinho = investimento ÷ carrinhos.">?</i></span><span class="v" id="cpaCarrinho"></span></div>
       <div class="row"><span class="l">CPA venda <i class="tip" tabindex="0" data-tip="Custo por venda = investimento ÷ vendas.">?</i></span><span class="v" id="cpaVenda"></span></div>
       <div class="row"><span class="l">Faturamento bruto</span><span class="v" id="faturamento"></span></div>
       <div class="row"><span class="l">ROAS <i class="tip" tabindex="0" data-tip="Retorno sobre o investimento = (faturamento − investimento) ÷ investimento. Abaixo de 0% = prejuízo (ruim); de 0% a 100% = ok; acima de 100% = bom. Entre parênteses: faturamento ÷ investimento.">?</i></span><span class="v" id="roas"></span></div>
@@ -81,7 +85,7 @@ body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);c
   </div>
   <div class="actions">
     <button class="btn" id="limpar" type="button">Limpar valores</button>
-    <a class="btn" href="/calculadora/funil-de-vendas.xlsx" download>Baixar versão Excel</a>
+    <a class="btn" href="/calculadora/funil-de-vendas.xlsx" download>Baixar versão Excel (2 funis)</a>
   </div>
   <p class="note">Os valores ficam salvos só neste navegador. Campos em branco ou zerados mostram "—".</p>
 </div>
@@ -91,6 +95,16 @@ body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);c
   var pct = new Intl.NumberFormat('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
   var CAMPOS = ['investimento', 'ticket', 'impressoes', 'cliques', 'carrinho', 'vendas'];
   var $ = function(id){ return document.getElementById(id); };
+  var TEXTOS = {
+    vendas: {titulo: 'Vendas', etapa: 'Carrinho', taxaEtapa: 'Taxa de conversão do carrinho', cpa: 'CPA carrinho',
+      dicaEtapa: 'Quantas pessoas adicionaram ao carrinho (ou iniciaram o checkout).', dicaTaxaEtapa: 'Carrinhos ÷ cliques.',
+      dicaTaxaVendas: 'Vendas ÷ carrinhos.', dicaCpa: 'Custo por carrinho = investimento ÷ carrinhos.'},
+    leads: {titulo: 'Leads', etapa: 'Leads', taxaEtapa: 'Taxa de conversão em leads', cpa: 'CPA lead',
+      dicaEtapa: 'Quantos contatos chegaram (formulário, WhatsApp, ligação).', dicaTaxaEtapa: 'Leads ÷ cliques.',
+      dicaTaxaVendas: 'Vendas ÷ leads.', dicaCpa: 'Custo por lead = investimento ÷ leads.'}
+  };
+  var funil = location.hash === '#leads' ? 'leads' : 'vendas';
+  var chave = function(){ return 'jf-calc-funil' + (funil === 'leads' ? '-leads' : ''); };
 
   function num(id){
     var s = $(id).value.replace(/[^\d,.-]/g, '');
@@ -125,13 +139,31 @@ body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);c
       el.classList.add(nivel[0]);
       el.textContent = Math.round(roi * 100) + '% ' + nivel[1] + ' (' + pct.format(fat / inv) + 'x)';
     }
-    try { localStorage.setItem('jf-calc-funil', JSON.stringify(CAMPOS.map(function(c){ return $(c).value; }))); } catch (e) {}
+    try { localStorage.setItem(chave(), JSON.stringify(CAMPOS.map(function(c){ return $(c).value; }))); } catch (e) {}
   }
 
-  try {
-    var salvo = JSON.parse(localStorage.getItem('jf-calc-funil'));
-    if (Array.isArray(salvo)) CAMPOS.forEach(function(c, i){ if (typeof salvo[i] === 'string') $(c).value = salvo[i]; });
-  } catch (e) {}
+  var PADRAO = ['R$ 100,00', 'R$ 10,00', '100', '10', '5', '1'];
+  function trocarFunil(novo){
+    funil = novo;
+    var t = TEXTOS[funil];
+    document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = t[el.getAttribute('data-t')]; });
+    document.querySelectorAll('[data-t-tip]').forEach(function(el){ el.setAttribute('data-tip', t[el.getAttribute('data-t-tip')]); });
+    document.querySelectorAll('[data-funil]').forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-funil') === funil); });
+    document.title = 'Calculadora de Funil de ' + t.titulo + ' | JF Tráfego';
+    var valores = PADRAO;
+    try {
+      var salvo = JSON.parse(localStorage.getItem(chave()));
+      if (Array.isArray(salvo)) valores = salvo;
+    } catch (e) {}
+    CAMPOS.forEach(function(c, i){ $(c).value = typeof valores[i] === 'string' ? valores[i] : ''; });
+    calcular();
+  }
+  document.querySelectorAll('[data-funil]').forEach(function(b){
+    b.addEventListener('click', function(){
+      history.replaceState(null, '', b.getAttribute('data-funil') === 'leads' ? '#leads' : location.pathname);
+      trocarFunil(b.getAttribute('data-funil'));
+    });
+  });
 
   CAMPOS.forEach(function(c){
     var input = $(c);
@@ -147,7 +179,7 @@ body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);c
     calcular();
     $('investimento').focus();
   });
-  calcular();
+  trocarFunil(funil);
 })();
 </script>
 </body>
