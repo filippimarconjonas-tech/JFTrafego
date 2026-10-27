@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de Funil de Vendas | JF Tráfego</title>
+<meta name="description" content="Calcule taxa de cliques, conversão do carrinho, conversão em vendas, CPM, CPC, CPA e ROAS das suas campanhas de tráfego pago.">
+<meta name="theme-color" content="#151a26">
+<link rel="icon" type="image/webp" href="/assets/logo-jf.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#10131b;--panel:#191d29;--head:linear-gradient(180deg,#2a3147 0%,#1f2536 100%);--line:#2c3243;--ink:#f1f4fa;--muted:#9aa4b8;--input:#12151e;--input-line:#3a4152;--green:#22c55e;--green-ink:#2dd4a0;--amber:#f5b83d;--red:#ef4444;--blue:#37b1fa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding:24px 16px 40px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:620px;margin:0 auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sec{background:var(--head);padding:10px 16px;font-size:1.35rem;font-weight:600;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec:first-child{border-top:0;display:flex;align-items:center;gap:10px;font-size:1.5rem}
+.sec:first-child b{font-weight:800}
+.sec svg{width:26px;height:26px;color:var(--green-ink)}
+.sec.fin{background:var(--green);color:#06210f;border-color:var(--green)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;border-bottom:1px solid var(--line);min-height:48px}
+.row:last-child{border-bottom:0}
+.row label,.row span.l{font-size:.92rem;display:flex;align-items:center;gap:6px}
+.row input{width:200px;max-width:52%;background:var(--input);border:1px solid var(--input-line);color:var(--ink);font:inherit;font-size:1.05rem;padding:10px 12px;border-radius:8px;outline:none}
+.row input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(55,177,250,.2)}
+.row .v{font-weight:800}
+.tip{position:relative;display:inline-flex;width:15px;height:15px;border-radius:50%;background:#dfe4ee;color:#10131b;font-size:.68rem;font-weight:800;align-items:center;justify-content:center;cursor:help;flex:none}
+.tip::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 8px);width:240px;background:#0b0d13;color:var(--ink);border:1px solid var(--line);padding:8px 10px;border-radius:8px;font-size:.78rem;font-weight:500;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .15s;z-index:5;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.tip:hover::after,.tip:focus::after{opacity:1}
+.grid{display:grid;grid-template-columns:1fr 1fr}
+.grid .row{border-right:1px solid var(--line)}
+.grid .row:nth-child(2n){border-right:0}
+.grid .row:nth-last-child(-n+2){border-bottom:0}
+.grid .v{color:var(--green-ink)}
+.v.bad{color:var(--red)}.v.mid{color:var(--amber)}.v.good{color:var(--green-ink)}
+.actions{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap}
+.btn{background:transparent;border:1px solid var(--input-line);color:var(--muted);font:inherit;font-size:.85rem;padding:8px 14px;border-radius:8px;cursor:pointer;text-decoration:none}
+.btn:hover{color:var(--ink);border-color:var(--muted)}
+.note{color:var(--muted);font-size:.8rem;margin-top:14px;line-height:1.5}
+@media (max-width:520px){
+  .grid{grid-template-columns:1fr}
+  .grid .row{border-right:0}
+  .grid .row:nth-last-child(2){border-bottom:1px solid var(--line)}
+  .row input{width:150px}
+  .tip::after{width:200px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/><path d="M15 8h5v5"/></svg><span>Funil de <b>Vendas</b></span></div>
+    <div class="row"><label for="investimento">Investimento em tráfego <i class="tip" tabindex="0" data-tip="Quanto você gastou em anúncios no período (Google Ads, Meta Ads etc.).">?</i></label><input id="investimento" data-money inputmode="decimal" value="R$ 100,00"></div>
+    <div class="row"><label for="ticket">Ticket médio <i class="tip" tabindex="0" data-tip="Valor médio de cada venda.">?</i></label><input id="ticket" data-money inputmode="decimal" value="R$ 10,00"></div>
+    <div class="row"><label for="impressoes">Impressões <i class="tip" tabindex="0" data-tip="Quantas vezes seus anúncios foram exibidos.">?</i></label><input id="impressoes" inputmode="numeric" value="100"></div>
+
+    <div class="sec">Cliques</div>
+    <div class="row"><label for="cliques">Cliques <i class="tip" tabindex="0" data-tip="Quantas pessoas clicaram nos anúncios.">?</i></label><input id="cliques" inputmode="numeric" value="10"></div>
+    <div class="row"><span class="l">Taxa de cliques <i class="tip" tabindex="0" data-tip="CTR = cliques ÷ impressões.">?</i></span><span class="v" id="ctr"></span></div>
+
+    <div class="sec">Carrinho</div>
+    <div class="row"><label for="carrinho">Carrinho <i class="tip" tabindex="0" data-tip="Quantas pessoas adicionaram ao carrinho (ou iniciaram o checkout / chamaram no WhatsApp).">?</i></label><input id="carrinho" inputmode="numeric" value="5"></div>
+    <div class="row"><span class="l">Taxa de conversão do carrinho <i class="tip" tabindex="0" data-tip="Carrinhos ÷ cliques.">?</i></span><span class="v" id="txCarrinho"></span></div>
+
+    <div class="sec">Vendas</div>
+    <div class="row"><label for="vendas">Vendas <i class="tip" tabindex="0" data-tip="Quantas vendas foram fechadas.">?</i></label><input id="vendas" inputmode="numeric" value="1"></div>
+    <div class="row"><span class="l">Taxa de conversão em vendas <i class="tip" tabindex="0" data-tip="Vendas ÷ carrinhos.">?</i></span><span class="v" id="txVendas"></span></div>
+
+    <div class="sec fin">Métricas financeiras</div>
+    <div class="grid">
+      <div class="row"><span class="l">CPM <i class="tip" tabindex="0" data-tip="Custo por mil impressões = investimento ÷ impressões × 1.000.">?</i></span><span class="v" id="cpm"></span></div>
+      <div class="row"><span class="l">CPC <i class="tip" tabindex="0" data-tip="Custo por clique = investimento ÷ cliques.">?</i></span><span class="v" id="cpc"></span></div>
+      <div class="row"><span class="l">CPA carrinho <i class="tip" tabindex="0" data-tip="Custo por carrinho = investimento ÷ carrinhos.">?</i></span><span class="v" id="cpaCarrinho"></span></div>
+      <div class="row"><span class="l">CPA venda <i class="tip" tabindex="0" data-tip="Custo por venda = investimento ÷ vendas.">?</i></span><span class="v" id="cpaVenda"></span></div>
+      <div class="row"><span class="l">Faturamento bruto</span><span class="v" id="faturamento"></span></div>
+      <div class="row"><span class="l">ROAS <i class="tip" tabindex="0" data-tip="Retorno sobre o investimento = (faturamento − investimento) ÷ investimento. Abaixo de 0% = prejuízo (ruim); de 0% a 100% = ok; acima de 100% = bom. Entre parênteses: faturamento ÷ investimento.">?</i></span><span class="v" id="roas"></span></div>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="btn" id="limpar" type="button">Limpar valores</button>
+    <a class="btn" href="/calculadora/funil-de-vendas.xlsx" download>Baixar versão Excel</a>
+  </div>
+  <p class="note">Os valores ficam salvos só neste navegador. Campos em branco ou zerados mostram "—".</p>
+</div>
+<script>
+(function(){
+  var brl = new Intl.NumberFormat('pt-BR', {style: 'currency', currency: 'BRL'});
+  var pct = new Intl.NumberFormat('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  var CAMPOS = ['investimento', 'ticket', 'impressoes', 'cliques', 'carrinho', 'vendas'];
+  var $ = function(id){ return document.getElementById(id); };
+
+  function num(id){
+    var s = $(id).value.replace(/[^\d,.-]/g, '');
+    // Formato brasileiro: ponto = milhar, vírgula = decimal
+    s = s.indexOf(',') >= 0 ? s.replace(/\./g, '').replace(',', '.') : s.replace(/\.(?=\d{3}(\D|$))/g, '');
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+  function div(a, b){ return b ? a / b : null; }
+  function put(id, v, fmt){ $(id).textContent = v === null ? '—' : fmt(v); }
+  var money = function(v){ return brl.format(v); };
+  var perc = function(v){ return pct.format(v * 100) + '%'; };
+
+  function calcular(){
+    var inv = num('investimento'), ticket = num('ticket'), imp = num('impressoes'),
+        cli = num('cliques'), car = num('carrinho'), ven = num('vendas');
+    var fat = ven * ticket;
+    put('ctr', div(cli, imp), perc);
+    put('txCarrinho', div(car, cli), perc);
+    put('txVendas', div(ven, car), perc);
+    put('cpm', div(inv * 1000, imp), money);
+    put('cpc', div(inv, cli), money);
+    put('cpaCarrinho', div(inv, car), money);
+    put('cpaVenda', div(inv, ven), money);
+    put('faturamento', fat, money);
+
+    var el = $('roas'), roi = div(fat - inv, inv);
+    el.className = 'v';
+    if (roi === null) { el.textContent = '—'; }
+    else {
+      var nivel = roi < 0 ? ['bad', 'ruim'] : roi < 1 ? ['mid', 'ok'] : ['good', 'bom'];
+      el.classList.add(nivel[0]);
+      el.textContent = Math.round(roi * 100) + '% ' + nivel[1] + ' (' + pct.format(fat / inv) + 'x)';
+    }
+    try { localStorage.setItem('jf-calc-funil', JSON.stringify(CAMPOS.map(function(c){ return $(c).value; }))); } catch (e) {}
+  }
+
+  try {
+    var salvo = JSON.parse(localStorage.getItem('jf-calc-funil'));
+    if (Array.isArray(salvo)) CAMPOS.forEach(function(c, i){ if (typeof salvo[i] === 'string') $(c).value = salvo[i]; });
+  } catch (e) {}
+
+  CAMPOS.forEach(function(c){
+    var input = $(c);
+    input.addEventListener('input', calcular);
+    input.addEventListener('focus', function(){ input.select(); });
+    input.addEventListener('blur', function(){
+      if (input.value.trim() === '') return;
+      input.value = input.hasAttribute('data-money') ? brl.format(num(c)) : String(Math.round(num(c)));
+    });
+  });
+  $('limpar').addEventListener('click', function(){
+    CAMPOS.forEach(function(c){ $(c).value = ''; });
+    calcular();
+    $('investimento').focus();
+  });
+  calcular();
+})();
+</script>
+</body>
+</html>

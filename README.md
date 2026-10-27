@@ -1,6 +1,7 @@
 # JF Tráfego - Landing Page + CRM
 
 - `public/index.html`: landing page (HTML, CSS e JS inline).
+- `public/calculadora/`: calculadora de funil de vendas em `/calculadora` (CTR, conversões, CPM, CPC, CPA, ROAS) + versão Excel para baixar.
 - `public/admin/`: CRM (funil de vendas) em `/admin`, protegido por senha.
 - `src/worker.js`: Worker da Cloudflare. Serve o site e a API (`/api/leads`, `/api/login`, `/api/admin/*`).
 - Banco: Cloudflare D1 `jftrafego-crm` (tabelas criadas automaticamente na primeira requisição).
