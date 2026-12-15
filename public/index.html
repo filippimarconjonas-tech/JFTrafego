@@ -835,7 +835,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var CONFIG = {
     whatsapp: '5548984550552',
     // Endpoint que grava os leads no CRM (/admin).
-    webhookUrl: '/api/leads'
+    webhookUrl: '/api/leads',
+    // Conversão "Contato" do Google Ads: dispara no clique em qualquer botão de WhatsApp.
+    adsContato: 'AW-16462418511/W0NyCIalgM0dEM-k8qk9'
   };
 
   var SERVICOS = {
@@ -962,6 +964,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     document.body.style.overflow = 'hidden';
     if (!service) setTimeout(function(){ var c = form.querySelector('input[name=servico]'); c && c.focus(); }, 50);
     track('lead_form_open', {origem: origin});
+    // Event snippet for Contato conversion (só em clique, não no pop-up de saída)
+    if (!exit) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+      window.gtag('event', 'conversion', {'send_to': CONFIG.adsContato});
+    }
   }
   function closeModal(){
     modal.classList.remove('open');
