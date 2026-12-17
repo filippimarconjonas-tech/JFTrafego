@@ -247,6 +247,8 @@ section{padding:88px 0}
 .field.invalid .err{display:block}
 .row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--muted);margin:6px 0 18px}
+.consent.invalid{color:#e5484d}
+.consent.invalid input{outline:2px solid #e5484d;outline-offset:2px}
 .consent input{margin-top:3px;accent-color:var(--blue-600);width:16px;height:16px;flex:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form-ok{display:none;text-align:center;padding:20px 0}
@@ -633,7 +635,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <ul class="creds">
         <li>Mentoria Conversão Extrema do Tiago Tessmann</li>
         <li>Bacharelado em Administração, Gestão de Empresas</li>
-        <li>Há mais de 2 anos no mercado digital</li>
+        <li>Há mais de 4 anos no mercado digital</li>
       </ul>
       <button class="btn btn-wa" data-lead="sobre" type="button"><svg aria-hidden="true"><use href="#i-wa"/></svg>Conversar com o Jonas</button>
     </div>
@@ -725,14 +727,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <option>Prefiro não informar</option>
           </select><span class="err">Selecione uma opção.</span></div>
         <div class="field"><label for="f-msg">Mensagem (opcional)</label><textarea id="f-msg" name="mensagem" placeholder="Conte um pouco sobre sua empresa e seus objetivos"></textarea></div>
-        <label class="consent"><input type="checkbox" name="consent" required> <span>Concordo em ser contatado e com o tratamento dos meus dados conforme a <a href="#privacidade">Política de Privacidade</a>.</span></label>
-        <button class="btn btn-primary" type="submit" style="width:100%">Quero meu diagnóstico gratuito</button>
+        <label class="consent"><input type="checkbox" name="consent" required checked> <span>Concordo em ser contatado e com o tratamento dos meus dados conforme a <a href="#privacidade">Política de Privacidade</a>.</span></label>
+        <button class="btn btn-wa" type="submit" style="width:100%"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quero meu diagnóstico no WhatsApp</button>
       </form>
       <div class="form-ok" id="footerOk" role="status">
         <div class="ok-ic">✓</div>
         <h4>Recebido! Obrigado.</h4>
-        <p>Vou analisar suas informações e entro em contato em breve. Quer agilizar?</p>
-        <a class="btn btn-wa" id="footerOkWa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Chamar agora no WhatsApp</a>
+        <p>Abrimos o WhatsApp com a sua mensagem pronta. Se não abriu, toque no botão abaixo.</p>
+        <a class="btn btn-wa" id="footerOkWa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Abrir o WhatsApp</a>
       </div>
     </div>
   </div>
@@ -815,13 +817,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="mstep" data-step="3">
         <div class="field"><label for="m-nome">Seu nome</label><input id="m-nome" name="nome" type="text" autocomplete="name" placeholder="Como posso te chamar?" required><span class="err">Informe seu nome.</span></div>
         <div class="field"><label for="m-whats">Seu WhatsApp</label><input id="m-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required data-phone><span class="err">Informe um WhatsApp válido com DDD.</span></div>
-        <div class="field"><label for="m-urg">Quando quer começar?</label>
-          <select id="m-urg" name="prazo" required>
-            <option value="">Selecione</option>
-            <option>Imediatamente</option>
-            <option>Nos próximos 30 dias</option>
-            <option>Estou só pesquisando</option>
-          </select><span class="err">Selecione uma opção.</span></div>
         <label class="consent"><input type="checkbox" name="consent" required checked> <span>Concordo em ser contatado e com a <a href="#privacidade">Política de Privacidade</a>.</span></label>
         <div class="mnav"><button class="btn btn-ghost" type="button" data-prev>Voltar</button><button class="btn btn-wa" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ir para o WhatsApp</button></div>
       </div>
@@ -912,6 +907,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     else if (el.type === 'email') ok = !el.value || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value);
     else if (el.required) ok = el.value.trim().length > 1 || (el.tagName === 'SELECT' && el.value !== '');
     if (f) f.classList.toggle('invalid', !ok);
+    else if (el.type === 'checkbox' && el.closest('.consent')) el.closest('.consent').classList.toggle('invalid', !ok);
     return ok;
   }
   function validScope(scope){
@@ -1020,7 +1016,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var lead = {
       origem: 'popup-' + origin, servico: servico, segmento: d.get('segmento'),
       faturamento: d.get('faturamento'), investimento: d.get('investimento'),
-      nome: d.get('nome'), whatsapp: d.get('whatsapp'), prazo: d.get('prazo')
+      nome: d.get('nome'), whatsapp: d.get('whatsapp')
     };
     sendLead(lead);
     track('generate_lead', {origem: lead.origem, servico: lead.servico, investimento: lead.investimento});
@@ -1029,8 +1025,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       '*Interesse:* ' + servico + '\n' +
       '*Segmento:* ' + lead.segmento + '\n' +
       '*Faturamento mensal:* ' + lead.faturamento + '\n' +
-      '*Investimento em anúncios:* ' + lead.investimento + '\n' +
-      '*Quando começar:* ' + lead.prazo;
+      '*Investimento em anúncios:* ' + lead.investimento;
     var url = waLink(msg);
     closeModal();
     var w = window.open(url, '_blank', 'noopener');
@@ -1056,9 +1051,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       '*Empresa/segmento:* ' + lead.empresa + '\n' +
       '*Faturamento mensal:* ' + lead.faturamento + '\n' +
       '*Interesse:* ' + servico + (lead.mensagem ? '\n*Mensagem:* ' + lead.mensagem : '');
-    document.getElementById('footerOkWa').href = waLink(msg);
+    var url = waLink(msg);
+    document.getElementById('footerOkWa').href = url;
     ff.style.display = 'none';
     document.getElementById('footerOk').style.display = 'block';
+    var w = window.open(url, '_blank', 'noopener');
+    if (!w) location.href = url;
   });
 
   // ===== Exit intent (desktop, 1x por sessão) =====
