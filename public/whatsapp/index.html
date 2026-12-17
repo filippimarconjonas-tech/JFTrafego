@@ -131,13 +131,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="count">Passo 3 de 3</p>
       <div class="field"><label for="nome">Seu nome</label><input id="nome" name="nome" type="text" autocomplete="name" placeholder="Como posso te chamar?" required><span class="err">Informe seu nome.</span></div>
       <div class="field"><label for="tel">Seu WhatsApp</label><input id="tel" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required><span class="err">Informe um WhatsApp válido com DDD.</span></div>
-      <div class="field"><label for="prazo">Quando quer começar?</label>
-        <select id="prazo" name="prazo" required>
-          <option value="">Selecione</option>
-          <option>Imediatamente</option>
-          <option>Nos próximos 30 dias</option>
-          <option>Estou só pesquisando</option>
-        </select><span class="err">Selecione uma opção.</span></div>
       <label class="consent"><input type="checkbox" name="consent" checked required> <span>Concordo em ser contatado e com o tratamento dos meus dados.</span></label>
       <p class="err" id="errConsent">Marque a caixa para continuar.</p>
       <div class="nav"><button class="btn btn-ghost" type="button" data-prev>Voltar</button><button class="btn btn-wa" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ir para o WhatsApp</button></div>
@@ -166,7 +159,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function beacon(url, data){
     var body = JSON.stringify(data);
     try { if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], {type:'text/plain'}))) return; } catch(e){}
-    try { fetch(url, {method:'POST', body:body, keepalive:true}); } catch(e){}
+    try { fetch(url, {method:'POST', body:body, keepalive:true}).catch(function(){}); } catch(e){}
   }
   try { if (!sessionStorage.getItem('jf_visita')) { sessionStorage.setItem('jf_visita', '1'); beacon('/api/visita', tracking); } } catch(e){}
 
@@ -209,13 +202,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var d = new FormData(form);
     var lead = {
       origem: 'link-' + origem, servico: d.get('servico'), segmento: d.get('segmento'), faturamento: d.get('faturamento'),
-      investimento: d.get('investimento'), nome: d.get('nome'), whatsapp: d.get('whatsapp'), prazo: d.get('prazo')
+      investimento: d.get('investimento'), nome: d.get('nome'), whatsapp: d.get('whatsapp')
     };
     beacon('/api/leads', Object.assign({}, lead, tracking));
     window.dataLayer.push({event:'generate_lead', origem: lead.origem, servico: lead.servico, investimento: lead.investimento});
     var msg = 'Olá, Jonas! Quero um diagnóstico gratuito.\n\n' +
       '*Nome:* ' + lead.nome + '\n*Interesse:* ' + lead.servico + '\n*Segmento:* ' + lead.segmento + '\n' +
-      '*Faturamento mensal:* ' + lead.faturamento + '\n*Investimento em anúncios:* ' + lead.investimento + '\n*Quando começar:* ' + lead.prazo;
+      '*Faturamento mensal:* ' + lead.faturamento + '\n*Investimento em anúncios:* ' + lead.investimento;
     // Pequena espera para o envio ao CRM e à tag sair antes de trocar de página.
     setTimeout(function(){ location.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg); }, 350);
   });
