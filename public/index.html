@@ -802,15 +802,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <option>Acima de R$ 500 mil</option>
             <option>Prefiro não informar</option>
           </select><span class="err">Selecione uma opção.</span></div>
-        <div class="field"><label for="m-inv">Quanto pretende investir em anúncios por mês?</label>
-          <select id="m-inv" name="investimento" required>
-            <option value="">Selecione</option>
-            <option>Ainda não invisto / quero orientação</option>
-            <option>Até R$ 1.000</option>
-            <option>R$ 1.000 a R$ 3.000</option>
-            <option>R$ 3.000 a R$ 10.000</option>
-            <option>Acima de R$ 10.000</option>
-          </select><span class="err">Selecione uma opção.</span></div>
         <div class="mnav"><button class="btn btn-ghost" type="button" data-prev>Voltar</button><button class="btn btn-primary" type="button" data-next>Continuar</button></div>
       </div>
 
@@ -1015,17 +1006,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var servico = SERVICOS[d.get('servico')] || d.get('servico');
     var lead = {
       origem: 'popup-' + origin, servico: servico, segmento: d.get('segmento'),
-      faturamento: d.get('faturamento'), investimento: d.get('investimento'),
+      faturamento: d.get('faturamento'),
       nome: d.get('nome'), whatsapp: d.get('whatsapp')
     };
     sendLead(lead);
-    track('generate_lead', {origem: lead.origem, servico: lead.servico, investimento: lead.investimento});
+    track('generate_lead', {origem: lead.origem, servico: lead.servico});
     var msg = 'Olá, Jonas! Vim pelo site e quero um diagnóstico gratuito.\n\n' +
       '*Nome:* ' + lead.nome + '\n' +
       '*Interesse:* ' + servico + '\n' +
       '*Segmento:* ' + lead.segmento + '\n' +
-      '*Faturamento mensal:* ' + lead.faturamento + '\n' +
-      '*Investimento em anúncios:* ' + lead.investimento;
+      '*Faturamento mensal:* ' + lead.faturamento;
     var url = waLink(msg);
     closeModal();
     var w = window.open(url, '_blank', 'noopener');
